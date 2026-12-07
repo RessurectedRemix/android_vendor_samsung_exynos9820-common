@@ -1,5 +1,5 @@
 // Mesa Panfrost for Exynos9820 (Mali-G76), cross-built by build-mesa.sh
-// from the ROM's unmodified external/mesa3d against the ROM's own vendor
+// from the ROM's external/mesa3d with the device EGL patch against vendor
 // libraries. See README.md.
 
 cc_prebuilt_library_shared {

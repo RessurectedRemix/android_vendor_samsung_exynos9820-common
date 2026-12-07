@@ -9,18 +9,24 @@
 # ABI. C code, bionic and the driver use the NDK r29 toolchain.
 #
 # Reuses an existing Android NDK, Python environment and native Mesa host
-# tools. Mesa is the ROM's external/mesa3d checkout (unmodified).
+# tools. Mesa is the ROM's external/mesa3d checkout with device patches.
 set -euo pipefail
 
 # Existing build workspace paths.
-TOP=$HOME/panfrost-mesa
-ROM=$HOME/infinity
+ROM=${ROM:-$HOME/ressurected}
+TOP=${TOP:-$ROM/out/panfrost-mesa}
 PRODUCT=${PRODUCT:-beyond2lte}
 HOST_TOOLS=$HOME/panfrost-rusticl-provider-build.qjLdUn/work
 NDK=$HOME/panfrost-rusticl-deps.I5y7uc/dependencies/ndk/android-ndk-r29
 TC=$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin
 LIBCXX=$ROM/prebuilts/clang/host/linux-x86/clang-r596125
 MESA=$ROM/external/mesa3d
+# Keep the device's Android EGL formats when rebuilding upstream Mesa.
+MESA_PATCH=$ROM/device/samsung/exynos9820-common/graphics/mesa-android-wide-color.patch
+if ! git -C "$MESA" apply --reverse --check "$MESA_PATCH" 2>/dev/null; then
+    git -C "$MESA" apply --check "$MESA_PATCH"
+    git -C "$MESA" apply "$MESA_PATCH"
+fi
 DRM=$HOST_TOOLS/sources/libdrm
 OUT=$ROM/out/target/product/$PRODUCT
 GEN=$ROM/out/soong/.intermediates
@@ -145,7 +151,7 @@ EOF
 		-Dvc4=disabled -Detnaviv=disabled -Dexynos=disabled \
 		-Domap=disabled -Dtegra=disabled -Dcairo-tests=disabled \
 		-Dvalgrind=disabled -Dman-pages=disabled -Dtests=false
-	ninja -C "drm-$abi" install
+	ninja -j "${JOBS:-8}" -C "drm-$abi" install
 }
 
 build_mesa() {
@@ -172,7 +178,7 @@ build_mesa() {
 		echo "ERROR: Mesa did not enable the gralloc4 (IMapper 4.0) backend"
 		exit 1
 	}
-	ninja -C "mesa-$abi" install
+	ninja -j "${JOBS:-8}" -C "mesa-$abi" install
 	mkdir -p "stripped-$abi"
 	rm -f "stripped-$abi"/*.so
 	# Every versioned LLNDK reference must name a version the vendor stub
