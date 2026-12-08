@@ -21,12 +21,6 @@ NDK=$HOME/panfrost-rusticl-deps.I5y7uc/dependencies/ndk/android-ndk-r29
 TC=$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin
 LIBCXX=$ROM/prebuilts/clang/host/linux-x86/clang-r596125
 MESA=$ROM/external/mesa3d
-# Keep the device's Android EGL formats when rebuilding upstream Mesa.
-MESA_PATCH=$ROM/device/samsung/exynos9820-common/graphics/mesa-android-wide-color.patch
-if ! git -C "$MESA" apply --reverse --check "$MESA_PATCH" 2>/dev/null; then
-    git -C "$MESA" apply --check "$MESA_PATCH"
-    git -C "$MESA" apply "$MESA_PATCH"
-fi
 DRM=$HOST_TOOLS/sources/libdrm
 OUT=$ROM/out/target/product/$PRODUCT
 GEN=$ROM/out/soong/.intermediates
