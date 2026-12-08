@@ -9,18 +9,22 @@
 # ABI. C code, bionic and the driver use the NDK r29 toolchain.
 #
 # Reuses an existing Android NDK, Python environment and native Mesa host
-# tools. Mesa is the ROM's external/mesa3d checkout with device patches.
+# tools. Mesa sources are prepared in the output directory for this build.
 set -euo pipefail
 
 # Existing build workspace paths.
-ROM=${ROM:-$(realpath "$(dirname "${BASH_SOURCE[0]}")/../../../..")}
+RECIPE_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+ROM=${ROM:-$(realpath "$RECIPE_DIR/../../../..")}
 TOP=${TOP:-$ROM/out/panfrost-mesa}
 PRODUCT=${PRODUCT:-beyond2lte}
 HOST_TOOLS=$HOME/panfrost-rusticl-provider-build.qjLdUn/work
 NDK=$HOME/panfrost-rusticl-deps.I5y7uc/dependencies/ndk/android-ndk-r29
 TC=$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin
 LIBCXX=$ROM/prebuilts/clang/host/linux-x86/clang-r596125
-MESA=$ROM/external/mesa3d
+MESA=$TOP/sources/mesa
+mkdir -p "$MESA"
+git -C "$ROM/external/mesa3d" archive HEAD | tar -xf - -C "$MESA"
+python3 "$RECIPE_DIR/prepare_mesa.py" "$MESA"
 DRM=$HOST_TOOLS/sources/libdrm
 OUT=$ROM/out/target/product/$PRODUCT
 GEN=$ROM/out/soong/.intermediates
