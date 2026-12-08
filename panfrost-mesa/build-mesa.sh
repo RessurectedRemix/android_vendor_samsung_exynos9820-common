@@ -13,7 +13,7 @@
 set -euo pipefail
 
 # Existing build workspace paths.
-ROM=${ROM:-$HOME/ressurected}
+ROM=${ROM:-$(realpath "$(dirname "${BASH_SOURCE[0]}")/../../../..")}
 TOP=${TOP:-$ROM/out/panfrost-mesa}
 PRODUCT=${PRODUCT:-beyond2lte}
 HOST_TOOLS=$HOME/panfrost-rusticl-provider-build.qjLdUn/work
