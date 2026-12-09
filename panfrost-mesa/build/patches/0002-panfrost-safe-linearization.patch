@@ -1,0 +1,109 @@
+diff --git a/src/gallium/drivers/panfrost/pan_resource.c b/src/gallium/drivers/panfrost/pan_resource.c
+--- a/src/gallium/drivers/panfrost/pan_resource.c
++++ b/src/gallium/drivers/panfrost/pan_resource.c
+@@ -2315,6 +2315,69 @@
+    pan_resource_afbcp_stop(prsrc);
+ }
+ 
++/* Prepare the linear layout and any replacement BO before changing the
++ * resource. On failure, the caller writes back into the original tiled BO.
++ * Do not change an externally visible or multi-plane resource in place.
++ */
++static bool
++panfrost_linearize_tiled_resource(struct pipe_screen *screen,
++                                  struct panfrost_resource *rsrc,
++                                  const struct pipe_transfer *transfer)
++{
++   struct panfrost_device *dev = pan_device(screen);
++   struct panfrost_resource linear = {.base = rsrc->base};
++   struct panfrost_bo *old = rsrc->bo;
++   struct panfrost_bo *bo = old;
++   enum pipe_format format = rsrc->image.props.format;
++
++   if (!panfrost_box_covers_resource(&rsrc->base, &transfer->box) ||
++       rsrc->base.next || rsrc->separate_stencil || rsrc->shadow_image ||
++       util_format_get_num_planes(format) != 1 ||
++       (old->flags & (PAN_BO_SHARED | PAN_BO_GROWABLE)))
++      return false;
++
++   if (!panfrost_resource_try_setup(screen, &linear, DRM_FORMAT_MOD_LINEAR,
++                                   format, 0))
++      return false;
++
++   if (linear.plane.layout.data_size_B > panfrost_bo_size(old)) {
++      char *label = panfrost_resource_new_label(rsrc, DRM_FORMAT_MOD_LINEAR, NULL);
++      if (!label)
++         return false;
++
++      uint32_t flags = old->flags & ~(PAN_BO_DELAY_MMAP | PAN_BO_INVISIBLE);
++      bo = panfrost_bo_create(dev, linear.plane.layout.data_size_B, flags, label);
++      if (!bo) {
++         free(label);
++         return false;
++      }
++   }
++
++   pan_resource_afbcp_stop(rsrc);
++
++   /* Commit the already validated layout, not the temporary plane pointer. */
++   rsrc->base.compression_rate = linear.base.compression_rate;
++   rsrc->modifier = linear.modifier;
++   rsrc->modifier_constant = linear.modifier_constant;
++   rsrc->image = linear.image;
++   rsrc->plane = linear.plane;
++   rsrc->image.planes[0] = &rsrc->plane;
++   rsrc->plane.base = bo->ptr.gpu;
++
++   if (bo != old) {
++      if (rsrc->owns_label) {
++         char *old_label = (char *)panfrost_bo_replace_label(
++            old, "Discarded tiled streaming BO", false);
++         free(old_label);
++      }
++      rsrc->bo = bo;
++      rsrc->owns_label = true;
++      pan_crc_state_set_ptr(&rsrc->crc_state, &bo->ptr);
++      panfrost_bo_unreference(old);
++   }
++   return true;
++}
++
+ static void
+ panfrost_ptr_unmap(struct pipe_context *pctx, struct pipe_transfer *transfer)
+ {
+@@ -2381,32 +2444,15 @@
+ 
+    /* Tiling will occur in software from a staging cpu buffer */
+    if (trans->map) {
+-      struct panfrost_bo *bo = prsrc->bo;
+-
+       if (transfer->usage & PIPE_MAP_WRITE) {
+          BITSET_SET(prsrc->valid.data, transfer->level);
+ 
+          if (prsrc->modifier ==
+              DRM_FORMAT_MOD_ARM_16X16_BLOCK_U_INTERLEAVED) {
+-            if (panfrost_should_linear_convert(ctx, prsrc, transfer)) {
+-               pan_resource_afbcp_stop(prsrc);
+-               panfrost_resource_setup(screen, prsrc, DRM_FORMAT_MOD_LINEAR,
+-                                       prsrc->image.props.format, 0);
+-
+-               if (prsrc->plane.layout.data_size_B > panfrost_bo_size(bo)) {
+-                  uint32_t flags = bo->flags & ~PAN_BO_DELAY_MMAP;
+-                  struct panfrost_bo *newbo = panfrost_bo_create(
+-                     dev, prsrc->plane.layout.data_size_B, flags, bo->label);
+-
+-                  assert(newbo);
+-                  panfrost_bo_unreference(prsrc->bo);
+-                  prsrc->bo = newbo;
+-                  prsrc->plane.base = newbo->ptr.gpu;
+-                  bo = newbo;
+-               }
+-
++            if (panfrost_should_linear_convert(ctx, prsrc, transfer) &&
++                panfrost_linearize_tiled_resource(screen, prsrc, transfer)) {
+                util_copy_rect(
+-                  bo->ptr.cpu + prsrc->plane.layout.slices[0].offset_B,
++                  prsrc->bo->ptr.cpu + prsrc->plane.layout.slices[0].offset_B,
+                   prsrc->base.format,
+                   prsrc->plane.layout.slices[0].tiled_or_linear.row_stride_B, 0,
+                   0, transfer->box.width, transfer->box.height, trans->map,

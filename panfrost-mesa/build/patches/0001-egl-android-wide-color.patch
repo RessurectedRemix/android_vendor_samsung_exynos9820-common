@@ -1,0 +1,25 @@
+diff --git a/src/egl/drivers/dri2/platform_android.c b/src/egl/drivers/dri2/platform_android.c
+--- a/src/egl/drivers/dri2/platform_android.c
++++ b/src/egl/drivers/dri2/platform_android.c
+@@ -764,6 +764,9 @@
+    /* Note: loaderPrivate is struct _egl_display* */
+    switch (cap) {
+    case DRI_LOADER_CAP_RGBA_ORDERING:
++#if ANDROID_API_LEVEL >= 26
++   case DRI_LOADER_CAP_FP16:
++#endif
+       return 1;
+    default:
+       return 0;
+@@ -796,6 +799,11 @@
+        * visual if it turns out RGBA visual is not available.
+        */
+       {HAL_PIXEL_FORMAT_BGRA_8888, PIPE_FORMAT_BGRA8888_UNORM},
++#if ANDROID_API_LEVEL >= 26
++      /* HWUI probes these configs when EGL advertises float/wide colour. */
++      {HAL_PIXEL_FORMAT_RGBA_1010102, PIPE_FORMAT_R10G10B10A2_UNORM},
++      {HAL_PIXEL_FORMAT_RGBA_FP16, PIPE_FORMAT_R16G16B16A16_FLOAT},
++#endif
+    };
+ 
+    unsigned int format_count[ARRAY_SIZE(visuals)] = {0};
