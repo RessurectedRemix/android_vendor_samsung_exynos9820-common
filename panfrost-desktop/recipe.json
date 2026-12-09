@@ -1,0 +1,66 @@
+{
+  "kind": "desktop",
+  "graphics_build": "/serverhive/freerunner4ever/panfrost-mesa27-build.49q48yg5",
+  "rust_crate_cache": "/serverhive/freerunner4ever/panfrost-rusticl-provider-build.wKvnCQ/work/sources/mesa3d/subprojects/packagecache",
+  "python_bin": "/serverhive/freerunner4ever/panfrost-rusticl-provider-build.qjLdUn/work/python-env/bin",
+  "strip": "/serverhive/freerunner4ever/panfrost-rusticl-deps.I5y7uc/dependencies/ndk/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip",
+  "dependencies": {
+    "STATIC_LIBDRM": {
+      "path": "/serverhive/freerunner4ever/panfrost-mesa27-build.49q48yg5/prefix-arm64/lib/libdrm.a",
+      "sha256": "ad158ddd6a9c50ed945ee6f84542046e4d3c81782c67b12b225d8d913590c70a"
+    },
+    "MESA_CLC": {
+      "path": "/serverhive/freerunner4ever/panfrost-mesa27-build.49q48yg5/native-prefix/bin/mesa_clc",
+      "sha256": "715c078a8cfa4fcbea4067be4d03cf91111efa91ed7354a83c23629a4e52fe0f"
+    },
+    "PANFROST_COMPILE": {
+      "path": "/serverhive/freerunner4ever/panfrost-mesa27-build.49q48yg5/native-prefix/bin/panfrost_compile",
+      "sha256": "aaa8f1b6dacadc437104597f78a4f8a70c8144efedfaeb98f2886ae51cd8f4f0"
+    },
+    "VTN_BINDGEN": {
+      "path": "/serverhive/freerunner4ever/panfrost-mesa27-build.49q48yg5/native-prefix/bin/vtn_bindgen2",
+      "sha256": "4710ed855420fac893433f8afb4ec3132fecf47d717169640153402432af7634"
+    }
+  },
+  "options": {
+    "platforms": [],
+    "gallium-drivers": [
+      "panfrost"
+    ],
+    "vulkan-drivers": [],
+    "gallium-rusticl": false,
+    "panfrost-rust": false,
+    "llvm": "disabled",
+    "shared-llvm": "auto",
+    "static-libclc": [],
+    "mesa-clc": "system",
+    "mesa-clc-bundle-headers": "auto",
+    "precomp-compiler": "system",
+    "opengl": true,
+    "gles1": "disabled",
+    "gles2": "disabled",
+    "egl": "enabled",
+    "gbm": "disabled",
+    "glx": "disabled",
+    "gallium-va": "disabled",
+    "xmlconfig": "disabled",
+    "expat": "disabled",
+    "zstd": "disabled",
+    "valgrind": "disabled",
+    "libunwind": "disabled",
+    "lmsensors": "disabled",
+    "build-tests": false,
+    "perfetto": false,
+    "tools": [],
+    "video-codecs": [],
+    "android-stub": false,
+    "platform-sdk-version": 35,
+    "shader-cache-default": false,
+    "egl-lib-suffix": "_panfrost_desktop"
+  },
+  "targets": [
+    "gallium-27.0.0-devel",
+    "EGL_panfrost_desktop"
+  ],
+  "support_libraries": []
+}

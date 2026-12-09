@@ -1,0 +1,176 @@
+// SPDX-License-Identifier: Apache-2.0
+// Private ARM64 API runtime; packaged by the Exynos9820 common tree.
+
+cc_prebuilt_library_shared {
+    name: "panfrost_opencl27_libllvm",
+    stem: "libLLVM",
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "panfrost-opencl27",
+    srcs: [
+        "lib64/libLLVM.so",
+    ],
+    stl: "none",
+    shared_libs: [
+        "libdl",
+        "libm",
+        "panfrost_opencl27_libc___shared",
+        "libc",
+    ],
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "panfrost_opencl27_libllvmspirvlib",
+    stem: "libLLVMSPIRVLib",
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "panfrost-opencl27",
+    srcs: [
+        "lib64/libLLVMSPIRVLib.so",
+    ],
+    stl: "none",
+    shared_libs: [
+        "panfrost_opencl27_libllvm",
+        "libm",
+        "panfrost_opencl27_libc___shared",
+        "libdl",
+        "libc",
+    ],
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "panfrost_opencl27_libopencl",
+    stem: "libOpenCL",
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "panfrost-opencl27",
+    srcs: [
+        "lib64/libOpenCL.so",
+    ],
+    stl: "none",
+    shared_libs: [
+        "libdl",
+        "libm",
+        "libc",
+    ],
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "panfrost_opencl27_librusticlopencl",
+    stem: "libRusticlOpenCL",
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "panfrost-opencl27",
+    srcs: [
+        "lib64/libRusticlOpenCL.so",
+    ],
+    stl: "none",
+    shared_libs: [
+        "panfrost_opencl27_libc___shared",
+        "libz",
+        "libm",
+        "libdl",
+        "panfrost_opencl27_libllvm",
+        "panfrost_opencl27_libclang_cpp",
+        "panfrost_opencl27_libllvmspirvlib",
+        "libc",
+    ],
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "panfrost_opencl27_libc___shared",
+    stem: "libc++_shared",
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "panfrost-opencl27",
+    srcs: [
+        "lib64/libc++_shared.so",
+    ],
+    stl: "none",
+    shared_libs: [
+        "libc",
+        "libm",
+        "libdl",
+    ],
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "panfrost_opencl27_libclang_cpp",
+    stem: "libclang-cpp",
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "panfrost-opencl27",
+    srcs: [
+        "lib64/libclang-cpp.so",
+    ],
+    stl: "none",
+    shared_libs: [
+        "panfrost_opencl27_libllvm",
+        "libm",
+        "panfrost_opencl27_libc___shared",
+        "libdl",
+        "libc",
+    ],
+    strip: {
+        none: true,
+    },
+}
+
+prebuilt_etc {
+    name: "panfrost_opencl27_icd",
+    vendor: true,
+    src: "rusticl.icd",
+    filename: "rusticl.icd",
+    sub_dir: "panfrost-opencl27/icd",
+}
+
+cc_binary {
+    name: "panfrost_opencl27_probe",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: [
+        "probe.c",
+    ],
+    include_dirs: [
+        "external/mesa3d/include",
+    ],
+    shared_libs: [
+        "libdl",
+    ],
+    stl: "none",
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-deprecated-declarations",
+    ],
+}
+
+phony {
+    name: "panfrost_opencl27",
+    required: [
+        "panfrost_opencl27_libllvm",
+        "panfrost_opencl27_librusticlopencl",
+        "panfrost_opencl27_libclang_cpp",
+        "panfrost_opencl27_libc___shared",
+        "panfrost_opencl27_libllvmspirvlib",
+        "panfrost_opencl27_libopencl",
+        "panfrost_opencl27_icd",
+        "panfrost_opencl27_probe",
+    ],
+}

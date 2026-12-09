@@ -1,0 +1,74 @@
+{
+  "abi": "arm64-v8a",
+  "api": 29,
+  "device_test": "OpenCL 3.0 GPU kernel compiled and 256 outputs verified",
+  "libdrm": "2.4.134 (static)",
+  "libraries": {
+    "libLLVM.so": {
+      "needed": [
+        "libdl.so",
+        "libm.so",
+        "libc++_shared.so",
+        "libc.so"
+      ],
+      "sha256": "70f1ec447e1232b09b02467cc99c6571e0de1b3a159e90c2475b83db27d8b1c4",
+      "size": 88544968
+    },
+    "libLLVMSPIRVLib.so": {
+      "needed": [
+        "libLLVM.so",
+        "libm.so",
+        "libc++_shared.so",
+        "libdl.so",
+        "libc.so"
+      ],
+      "sha256": "1a361c33c14c95d70da51095850240940dd54790d60f3f1d5f3e5ca0d2412a83",
+      "size": 6040216
+    },
+    "libOpenCL.so": {
+      "needed": [
+        "libdl.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "sha256": "cb31afd052d59199ce76438bd48c3057415dfaea945e846221c0eb102d24a798",
+      "size": 110072
+    },
+    "libRusticlOpenCL.so": {
+      "needed": [
+        "libc++_shared.so",
+        "libz.so",
+        "libm.so",
+        "libdl.so",
+        "libLLVM.so",
+        "libclang-cpp.so",
+        "libLLVMSPIRVLib.so",
+        "libc.so"
+      ],
+      "sha256": "a2b56918cf1a988b5b24cb2559d7a55aadf3f3628b71654ec26b45ce996ecdc6",
+      "size": 27581048
+    },
+    "libc++_shared.so": {
+      "needed": [
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "sha256": "7d32ac342ef0c04bd0ecb6215eb6af4de9932ff726a04294fb9d8534297bf9b3",
+      "size": 1813976
+    },
+    "libclang-cpp.so": {
+      "needed": [
+        "libLLVM.so",
+        "libm.so",
+        "libc++_shared.so",
+        "libdl.so",
+        "libc.so"
+      ],
+      "sha256": "44b4339b4aaa7aea732c2b1b04770edc9bd2b0ac55a84b4253eb28a1f650e832",
+      "size": 84523088
+    }
+  },
+  "mesa": "27.0.0-devel",
+  "scope": "Private runtime shared by all products inheriting the common tree"
+}

@@ -1,0 +1,76 @@
+// SPDX-License-Identifier: Apache-2.0
+// Private ARM64 API runtime; packaged by the Exynos9820 common tree.
+
+cc_prebuilt_library_shared {
+    name: "panfrost_desktop_libegl_panfrost_desktop",
+    stem: "libEGL_panfrost_desktop",
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "panfrost-desktop",
+    srcs: [
+        "lib64/libEGL_panfrost_desktop.so",
+    ],
+    stl: "none",
+    shared_libs: [
+        "panfrost_desktop_libgallium_27_0_0_devel",
+        "libm",
+        "libc",
+    ],
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "panfrost_desktop_libgallium_27_0_0_devel",
+    stem: "libgallium-27.0.0-devel",
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "panfrost-desktop",
+    srcs: [
+        "lib64/libgallium-27.0.0-devel.so",
+    ],
+    stl: "none",
+    shared_libs: [
+        "libc++",
+        "libz",
+        "libm",
+        "libdl",
+        "libc",
+    ],
+    strip: {
+        none: true,
+    },
+}
+
+cc_binary {
+    name: "panfrost_desktop_probe",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: [
+        "probe.c",
+    ],
+    include_dirs: [
+        "external/mesa3d/include",
+        "frameworks/native/opengl/include",
+    ],
+    shared_libs: [
+        "libdl",
+    ],
+    stl: "none",
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DPANFROST_PRIVATE_DESKTOP",
+    ],
+}
+
+phony {
+    name: "panfrost_desktop",
+    required: [
+        "panfrost_desktop_libgallium_27_0_0_devel",
+        "panfrost_desktop_libegl_panfrost_desktop",
+        "panfrost_desktop_probe",
+    ],
+}

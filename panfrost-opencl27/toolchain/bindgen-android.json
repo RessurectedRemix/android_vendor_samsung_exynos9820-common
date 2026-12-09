@@ -1,0 +1,17 @@
+{
+  "bindgen": "/serverhive/freerunner4ever/panfrost-rusticl-deps.I5y7uc/dependencies/host/bindgen/bin/bindgen",
+  "libclang": "/serverhive/freerunner4ever/panfrost-rusticl-target.pKxkqE/prefix/host-llvm/lib",
+  "clang": "/serverhive/freerunner4ever/panfrost-rusticl-deps.I5y7uc/dependencies/ndk/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/bin/clang",
+  "sysroot": "/serverhive/freerunner4ever/panfrost-rusticl-deps.I5y7uc/dependencies/ndk/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/sysroot",
+  "c_includes": [
+    "/serverhive/freerunner4ever/panfrost-rusticl-deps.I5y7uc/dependencies/ndk/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/21/include",
+    "/serverhive/freerunner4ever/panfrost-rusticl-deps.I5y7uc/dependencies/ndk/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android",
+    "/serverhive/freerunner4ever/panfrost-rusticl-deps.I5y7uc/dependencies/ndk/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include"
+  ],
+  "cpp_includes": [
+    "/serverhive/freerunner4ever/panfrost-rusticl-deps.I5y7uc/dependencies/ndk/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1",
+    "/serverhive/freerunner4ever/panfrost-rusticl-deps.I5y7uc/dependencies/ndk/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/21/include",
+    "/serverhive/freerunner4ever/panfrost-rusticl-deps.I5y7uc/dependencies/ndk/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android",
+    "/serverhive/freerunner4ever/panfrost-rusticl-deps.I5y7uc/dependencies/ndk/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include"
+  ]
+}

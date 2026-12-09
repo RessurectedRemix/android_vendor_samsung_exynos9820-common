@@ -1,0 +1,100 @@
+{
+  "kind": "opencl",
+  "graphics_build": "/serverhive/freerunner4ever/panfrost-mesa27-build.49q48yg5",
+  "rust_crate_cache": "/serverhive/freerunner4ever/panfrost-rusticl-provider-build.wKvnCQ/work/sources/mesa3d/subprojects/packagecache",
+  "python_bin": "/serverhive/freerunner4ever/panfrost-rusticl-provider-build.qjLdUn/work/python-env/bin",
+  "strip": "/serverhive/freerunner4ever/panfrost-rusticl-deps.I5y7uc/dependencies/ndk/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip",
+  "dependencies": {
+    "STATIC_LIBDRM": {
+      "path": "/serverhive/freerunner4ever/panfrost-mesa27-build.49q48yg5/prefix-arm64/lib/libdrm.a",
+      "sha256": "ad158ddd6a9c50ed945ee6f84542046e4d3c81782c67b12b225d8d913590c70a"
+    },
+    "MESA_CLC": {
+      "path": "/serverhive/freerunner4ever/panfrost-mesa27-build.49q48yg5/native-prefix/bin/mesa_clc",
+      "sha256": "715c078a8cfa4fcbea4067be4d03cf91111efa91ed7354a83c23629a4e52fe0f"
+    },
+    "PANFROST_COMPILE": {
+      "path": "/serverhive/freerunner4ever/panfrost-mesa27-build.49q48yg5/native-prefix/bin/panfrost_compile",
+      "sha256": "aaa8f1b6dacadc437104597f78a4f8a70c8144efedfaeb98f2886ae51cd8f4f0"
+    },
+    "VTN_BINDGEN": {
+      "path": "/serverhive/freerunner4ever/panfrost-mesa27-build.49q48yg5/native-prefix/bin/vtn_bindgen2",
+      "sha256": "4710ed855420fac893433f8afb4ec3132fecf47d717169640153402432af7634"
+    },
+    "TARGET_LLVM": {
+      "path": "/serverhive/freerunner4ever/panfrost-rusticl-target.pKxkqE/prefix/android-llvm/lib/libLLVM.so",
+      "sha256": "4d6843884baa6ff98f0e218e0995423853ffb9bd99fa4701613f05066915d429"
+    },
+    "TARGET_CLANG": {
+      "path": "/serverhive/freerunner4ever/panfrost-rusticl-target.pKxkqE/prefix/android-llvm/lib/libclang-cpp.so",
+      "sha256": "1dc29aadbb19fc5a2be8e8ab7400ca1c1706062de08e6b7c64022950ae8f6353"
+    },
+    "LIBCLC": {
+      "path": "/serverhive/freerunner4ever/panfrost-rusticl-target.pKxkqE/prefix/libclc/share/clc/spirv64-mesa3d-.spv",
+      "sha256": "e0b050a7a206f0376e91a7cbcee1e79cfee592f55907197022b9d2a6e5e9f315"
+    },
+    "LIBCLC_32": {
+      "path": "/serverhive/freerunner4ever/panfrost-rusticl-target.pKxkqE/prefix/libclc/share/clc/spirv-mesa3d-.spv",
+      "sha256": "bd765adbb287494a1845b6c8b7c87affbc70525ae980b5e4967fcd437c9e6b4b"
+    },
+    "OPENCL_C_HEADER": {
+      "path": "/serverhive/freerunner4ever/panfrost-rusticl-target.pKxkqE/prefix/android-llvm/lib/clang/21/include/opencl-c.h",
+      "sha256": "aedaac009c73aa9ce4fad770ebdddbf11bbce42effc4c40cb54330f31af49c50"
+    },
+    "OPENCL_C_BASE_HEADER": {
+      "path": "/serverhive/freerunner4ever/panfrost-rusticl-target.pKxkqE/prefix/android-llvm/lib/clang/21/include/opencl-c-base.h",
+      "sha256": "e0b5b97e38951211312bfe946c956927a78da52a9e31bc66ec426e17fa5c23c5"
+    }
+  },
+  "options": {
+    "platforms": [],
+    "gallium-drivers": [
+      "panfrost"
+    ],
+    "vulkan-drivers": [],
+    "gallium-rusticl": true,
+    "gallium-rusticl-enable-drivers": [
+      "panfrost"
+    ],
+    "panfrost-rust": false,
+    "llvm": "enabled",
+    "shared-llvm": "enabled",
+    "static-libclc": [
+      "all"
+    ],
+    "mesa-clc": "system",
+    "mesa-clc-bundle-headers": "enabled",
+    "precomp-compiler": "system",
+    "opengl": false,
+    "gles1": "disabled",
+    "gles2": "disabled",
+    "egl": "disabled",
+    "gbm": "disabled",
+    "glx": "disabled",
+    "gallium-va": "disabled",
+    "xmlconfig": "disabled",
+    "expat": "disabled",
+    "zstd": "disabled",
+    "valgrind": "disabled",
+    "libunwind": "disabled",
+    "lmsensors": "disabled",
+    "build-tests": false,
+    "perfetto": false,
+    "tools": [],
+    "video-codecs": [],
+    "android-stub": false,
+    "platform-sdk-version": 29,
+    "shader-cache-default": false,
+    "egl-lib-suffix": ""
+  },
+  "targets": [
+    "RusticlOpenCL"
+  ],
+  "support_libraries": [
+    "libLLVM.so",
+    "libclang-cpp.so",
+    "libc++_shared.so",
+    "libLLVMSPIRVLib.so",
+    "libOpenCL.so"
+  ]
+}

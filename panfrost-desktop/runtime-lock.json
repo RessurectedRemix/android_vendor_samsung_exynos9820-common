@@ -1,0 +1,30 @@
+{
+  "abi": "arm64-v8a",
+  "api": 34,
+  "device_test": "OpenGL 3.1 EGL pbuffer clear/readback verified",
+  "libdrm": "2.4.134 (static)",
+  "libraries": {
+    "libEGL_panfrost_desktop.so": {
+      "needed": [
+        "libgallium-27.0.0-devel.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "sha256": "ff9dd785b44cae1d55b3c8edaab86474d6e8033609f72e5903a56ee7ac88fdb1",
+      "size": 301368
+    },
+    "libgallium-27.0.0-devel.so": {
+      "needed": [
+        "libc++.so",
+        "libz.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ],
+      "sha256": "641b3326794d9ccf52c7e75ff27bd35af7c7a68fb5d1c71c99e5b2c5446cf33b",
+      "size": 15942752
+    }
+  },
+  "mesa": "27.0.0-devel",
+  "scope": "Private runtime shared by all products inheriting the common tree"
+}
